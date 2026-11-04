@@ -4,7 +4,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
-import { sendContactEmails } from '@/lib/emailjs';
+
+const WEB3FORMS_ACCESS_KEY = '2bfffd64-4634-437e-baaf-bc21851c2e26';
 
 const contactInfo = [
   {
@@ -41,20 +42,45 @@ const ContactSection = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    const form = e.currentTarget;
+    const botcheck = form.elements.namedItem('botcheck') as HTMLInputElement | null;
+    if (botcheck?.checked) {
+      return;
+    }
+
     setIsSubmitting(true);
-    
+
     try {
-      await sendContactEmails(formData);
-      
+      const data = new FormData();
+      data.append('access_key', WEB3FORMS_ACCESS_KEY);
+      data.append('subject', 'Contact site web AAA Consulting');
+      data.append('from_name', 'Site AAA Consulting');
+      data.append('name', formData.name);
+      data.append('email', formData.email);
+      data.append('company', formData.company);
+      data.append('message', formData.message);
+
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: data,
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Submission failed');
+      }
+
       toast.success('Message envoyé !', {
         description: 'Nous vous répondrons dans les plus brefs délais.',
       });
-      
+
       setFormData({ name: '', email: '', company: '', message: '' });
     } catch (error) {
-      console.error('Email sending failed:', error);
+      console.error('Form submission failed:', error);
       toast.error('Erreur d\'envoi', {
         description: 'Une erreur est survenue. Veuillez réessayer.',
       });
@@ -138,6 +164,14 @@ const ContactSection = () => {
           {/* Contact Form */}
           <div className="animate-fade-in-up delay-200">
             <form onSubmit={handleSubmit} className="glass-card p-5 md:p-8">
+              <input
+                type="checkbox"
+                name="botcheck"
+                className="hidden"
+                style={{ display: 'none' }}
+                tabIndex={-1}
+                autoComplete="off"
+              />
               <div className="space-y-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
