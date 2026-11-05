@@ -77,7 +77,7 @@ const ServiceCard = ({
 }) => {
   return (
     <div
-      className={`glass-card p-5 md:p-6 transition-all duration-500 ease-out ${
+      className={`glass-card p-5 md:p-6 transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-elevated ${
         isVisible
           ? 'opacity-100 translate-y-0'
           : 'opacity-0 translate-y-6'

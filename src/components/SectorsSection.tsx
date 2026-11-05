@@ -66,7 +66,7 @@ const InterventionCard = ({ intervention, index }: { intervention: typeof interv
   return (
     <Reveal delay={index * 120} className="h-full">
     <div
-      className="relative p-6 md:p-8 rounded-2xl border border-primary/30 bg-gradient-to-b from-[hsl(var(--deep-blue))]/80 to-[hsl(var(--navy))]/90 backdrop-blur-sm hover:border-primary/50 transition-all duration-500 flex flex-col h-full"
+      className="relative p-6 md:p-8 rounded-2xl border border-primary/30 bg-gradient-to-b from-[hsl(var(--deep-blue))]/80 to-[hsl(var(--navy))]/90 backdrop-blur-sm hover:border-primary/50 hover:-translate-y-1 hover:shadow-elevated transition-all duration-500 flex flex-col h-full"
     >
       {/* Icon */}
       <div className="w-14 h-14 mx-auto rounded-xl bg-primary/20 flex items-center justify-center mb-5">
