@@ -8,6 +8,22 @@ import Reveal from '@/components/Reveal';
 
 const WEB3FORMS_ACCESS_KEY = '2bfffd64-4634-437e-baaf-bc21851c2e26';
 
+const focusHaloClass =
+  'focus-visible:shadow-[0_0_0_4px_hsl(var(--primary)/0.18)] transition-shadow duration-300';
+
+const AnimatedCheck = () => (
+  <svg viewBox="0 0 24 24" className="h-5 w-5 text-primary" fill="none">
+    <path
+      d="M4 12l5 5L20 6"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="animate-check-draw"
+    />
+  </svg>
+);
+
 const contactInfo = [
   {
     icon: MapPin,
@@ -77,6 +93,7 @@ const ContactSection = () => {
 
       toast.success('Message envoyé !', {
         description: 'Nous vous répondrons dans les plus brefs délais.',
+        icon: <AnimatedCheck />,
       });
 
       setFormData({ name: '', email: '', company: '', message: '' });
@@ -185,7 +202,7 @@ const ContactSection = () => {
                     onChange={handleChange}
                     required
                     placeholder="Votre nom"
-                    className="bg-background/50"
+                    className={`bg-background/50 ${focusHaloClass}`}
                   />
                 </div>
 
@@ -201,7 +218,7 @@ const ContactSection = () => {
                     onChange={handleChange}
                     required
                     placeholder="votre@email.com"
-                    className="bg-background/50"
+                    className={`bg-background/50 ${focusHaloClass}`}
                   />
                 </div>
 
@@ -216,7 +233,7 @@ const ContactSection = () => {
                     value={formData.company}
                     onChange={handleChange}
                     placeholder="Nom de votre entreprise"
-                    className="bg-background/50"
+                    className={`bg-background/50 ${focusHaloClass}`}
                   />
                 </div>
 
@@ -232,7 +249,7 @@ const ContactSection = () => {
                     required
                     placeholder="Décrivez votre projet ou besoin..."
                     rows={5}
-                    className="bg-background/50 resize-none"
+                    className={`bg-background/50 resize-none ${focusHaloClass}`}
                   />
                 </div>
 
