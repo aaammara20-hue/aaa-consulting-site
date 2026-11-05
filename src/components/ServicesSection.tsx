@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { 
-  Target, 
-  Settings2, 
-  Cpu, 
-  Lightbulb, 
-  Users, 
+import {
+  Target,
+  Settings2,
+  Cpu,
+  Lightbulb,
+  Users,
   Leaf
 } from 'lucide-react';
+import Reveal from '@/components/Reveal';
 
 const services = [
   {
@@ -75,11 +76,11 @@ const ServiceCard = ({
   isVisible: boolean;
 }) => {
   return (
-    <div 
-      className={`glass-card p-5 md:p-6 transition-all duration-700 ease-out ${
-        isVisible 
-          ? 'opacity-100 translate-y-0' 
-          : 'opacity-0 translate-y-8'
+    <div
+      className={`glass-card p-5 md:p-6 transition-all duration-500 ease-out ${
+        isVisible
+          ? 'opacity-100 translate-y-0'
+          : 'opacity-0 translate-y-6'
       }`}
       style={{ transitionDelay: `${index * 80}ms` }}
     >
@@ -145,19 +146,19 @@ const ServicesSection = () => {
       
       <div className="container-custom relative z-10">
         {/* Section Header */}
-        <div className="text-left md:text-center mb-12">
+        <Reveal className="text-left md:text-center mb-12">
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
             Nos Services
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            
+
             <span className="text-gradient-blue">Accompagnement </span>
              à 360°
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Structurer et sécuriser la performance durable de votre organisation.
           </p>
-        </div>
+        </Reveal>
 
         {/* Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">

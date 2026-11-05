@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
+import Reveal from '@/components/Reveal';
 
 const WEB3FORMS_ACCESS_KEY = '2bfffd64-4634-437e-baaf-bc21851c2e26';
 
@@ -100,23 +101,22 @@ const ContactSection = () => {
       
       <div className="container-custom relative z-10">
         {/* Section Header */}
-        <div className="text-left md:text-center mb-16">
+        <Reveal className="text-left md:text-center mb-16">
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
             Contact
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
             Parlons de votre
             <span className="text-gradient-blue"> Projet </span>
-                        
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Prenez contact pour une discussion de cadrage.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
           {/* Contact Info */}
-          <div className="animate-fade-in-up">
+          <Reveal>
             <h3 className="text-2xl font-bold text-foreground mb-8">
               Informations de contact
             </h3>
@@ -159,10 +159,10 @@ const ContactSection = () => {
                 ))}
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Contact Form */}
-          <div className="animate-fade-in-up delay-200">
+          <Reveal delay={150}>
             <form onSubmit={handleSubmit} className="glass-card p-5 md:p-8">
               <input
                 type="checkbox"
@@ -248,7 +248,7 @@ const ContactSection = () => {
                 </Button>
               </div>
             </form>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

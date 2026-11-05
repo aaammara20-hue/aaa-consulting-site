@@ -1,10 +1,11 @@
-import { 
-  Search, 
-  Settings2, 
+import {
+  Search,
+  Settings2,
   TrendingUp,
   Check
 } from 'lucide-react';
 import { Button } from './ui/button';
+import Reveal from '@/components/Reveal';
 
 const interventions = [
   {
@@ -63,9 +64,9 @@ const InterventionCard = ({ intervention, index }: { intervention: typeof interv
   };
 
   return (
+    <Reveal delay={index * 120} className="h-full">
     <div
-      className="relative p-6 md:p-8 rounded-2xl border border-primary/30 bg-gradient-to-b from-[hsl(var(--deep-blue))]/80 to-[hsl(var(--navy))]/90 backdrop-blur-sm hover:border-primary/50 transition-all duration-500 animate-fade-in-up flex flex-col h-full"
-      style={{ animationDelay: `${index * 150}ms` }}
+      className="relative p-6 md:p-8 rounded-2xl border border-primary/30 bg-gradient-to-b from-[hsl(var(--deep-blue))]/80 to-[hsl(var(--navy))]/90 backdrop-blur-sm hover:border-primary/50 transition-all duration-500 flex flex-col h-full"
     >
       {/* Icon */}
       <div className="w-14 h-14 mx-auto rounded-xl bg-primary/20 flex items-center justify-center mb-5">
@@ -131,6 +132,7 @@ const InterventionCard = ({ intervention, index }: { intervention: typeof interv
         </Button>
       </div>
     </div>
+    </Reveal>
   );
 };
 
@@ -140,11 +142,11 @@ const SectorsSection = () => {
       <div className="container-custom">
 
         {/* Section Header */}
-        <div className="text-left md:text-center mb-10">
+        <Reveal className="text-left md:text-center mb-10">
           <h3 className="text-lg md:text-2xl font-bold text-foreground text-center mb-2">
         Des Offres structurées pour faire face à la complexité.
       </h3>
-          </div>
+          </Reveal>
 
         {/* Interventions Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-5">

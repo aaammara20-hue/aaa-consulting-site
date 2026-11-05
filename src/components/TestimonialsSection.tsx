@@ -1,4 +1,5 @@
 import { Quote } from 'lucide-react';
+import Reveal from '@/components/Reveal';
 
 const testimonials = [
   {
@@ -26,26 +27,25 @@ const TestimonialsSection = () => {
       
       <div className="container-custom relative z-10">
         {/* Section Header */}
-        <div className="text-left md:text-center mb-16">
+        <Reveal className="text-left md:text-center mb-16">
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
             Ce qui nous distingue
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-             Notre 
+             Notre
              <span className="text-gradient-blue"> Engagement </span>
                        </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-             « Des valeurs fortes pour des résultats concrets. »  
+             « Des valeurs fortes pour des résultats concrets. »
           </p>
-        </div>
+        </Reveal>
 
         {/* Testimonials Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {testimonials.map((testimonial, index) => (
+            <Reveal key={testimonial.author} delay={index * 120}>
             <div
-              key={testimonial.author}
-              className="glass-card p-8 relative group hover:bg-card/60 transition-all duration-500 animate-fade-in-up"
-              style={{ animationDelay: `${index * 150}ms` }}
+              className="glass-card p-8 relative group hover:bg-card/60 transition-all duration-500"
             >
               {/* Quote Icon */}
               <Quote className="w-10 h-10 text-primary/30 mb-6" strokeWidth={1} />
@@ -71,6 +71,7 @@ const TestimonialsSection = () => {
               {/* Decorative Line */}
               <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </div>
+            </Reveal>
           ))}
         </div>
       </div>

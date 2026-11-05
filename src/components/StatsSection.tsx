@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import Reveal from '@/components/Reveal';
+import { useReveal } from '@/hooks/use-reveal';
 
 const stats = [
   { value: '25', suffix: '', label: 'Ans d\'expérience' },
@@ -8,8 +10,34 @@ const stats = [
   { value: '100', suffix: '%', label: 'Local' },
 ];
 
+const StatItem = ({ stat, index, isVisible }: { stat: typeof stats[0]; index: number; isVisible: boolean }) => {
+  return (
+    <div
+      className="text-center transition-all duration-500 ease-out"
+      style={{
+        transitionDelay: isVisible ? `${index * 100}ms` : '0ms',
+        opacity: isVisible ? 1 : 0,
+        transform: isVisible ? 'translateY(0)' : 'translateY(24px)',
+      }}
+    >
+      <div className="flex items-baseline justify-center gap-1 mb-2">
+        <span className="text-4xl md:text-5xl lg:text-6xl font-bold text-gradient-blue">
+          {stat.value}
+        </span>
+        <span className="text-2xl md:text-3xl font-bold text-primary">
+          {stat.suffix}
+        </span>
+      </div>
+      <p className="text-muted-foreground text-sm md:text-base font-medium">
+        {stat.label}
+      </p>
+    </div>
+  );
+};
+
 const StatsSection = () => {
   const [isExpanded, setIsExpanded] = useState(false);
+  const { ref: statsRef, isVisible: statsVisible } = useReveal<HTMLDivElement>();
 
   return (
     <section id="expertise" className="section-padding relative overflow-hidden">
@@ -18,7 +46,7 @@ const StatsSection = () => {
       
       <div className="container-custom relative z-10">
         {/* Expertise Text - Two Column Layout */}
-        <div className="glass-card p-8 md:p-12 mb-8 animate-fade-in-up">
+        <Reveal className="glass-card p-8 md:p-12 mb-8">
           <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-start">
             {/* Left Column - Title */}
             <div className="lg:col-span-2">
@@ -63,29 +91,13 @@ const StatsSection = () => {
               </button>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Stats Grid */}
-        <div className="glass-card p-8 md:p-12">
+        <div ref={statsRef} className="glass-card p-8 md:p-12">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
             {stats.map((stat, index) => (
-              <div
-                key={stat.label}
-                className="text-center animate-fade-in-up"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <div className="flex items-baseline justify-center gap-1 mb-2">
-                  <span className="text-4xl md:text-5xl lg:text-6xl font-bold text-gradient-blue">
-                    {stat.value}
-                  </span>
-                  <span className="text-2xl md:text-3xl font-bold text-primary">
-                    {stat.suffix}
-                  </span>
-                </div>
-                <p className="text-muted-foreground text-sm md:text-base font-medium">
-                  {stat.label}
-                </p>
-              </div>
+              <StatItem key={stat.label} stat={stat} index={index} isVisible={statsVisible} />
             ))}
           </div>
         </div>
