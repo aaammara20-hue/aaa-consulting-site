@@ -147,7 +147,8 @@
     @apply absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300;
   }
 
-  .hover-underline:hover::after {
+  .hover-underline:hover::after,
+  .hover-underline.is-active::after {
     @apply w-full;
   }
 
