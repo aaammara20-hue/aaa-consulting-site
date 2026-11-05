@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import Reveal from '@/components/Reveal';
 import { useReveal } from '@/hooks/use-reveal';
+import { useCountUp } from '@/hooks/use-count-up';
 
 const stats = [
   { value: '25', suffix: '', label: 'Ans d\'expérience' },
@@ -11,6 +12,10 @@ const stats = [
 ];
 
 const StatItem = ({ stat, index, isVisible }: { stat: typeof stats[0]; index: number; isVisible: boolean }) => {
+  const target = parseInt(stat.value, 10);
+  const count = useCountUp(target, isVisible);
+  const display = String(count).padStart(stat.value.length, '0');
+
   return (
     <div
       className="text-center transition-all duration-500 ease-out"
@@ -22,7 +27,7 @@ const StatItem = ({ stat, index, isVisible }: { stat: typeof stats[0]; index: nu
     >
       <div className="flex items-baseline justify-center gap-1 mb-2">
         <span className="text-4xl md:text-5xl lg:text-6xl font-bold text-gradient-blue">
-          {stat.value}
+          {display}
         </span>
         <span className="text-2xl md:text-3xl font-bold text-primary">
           {stat.suffix}
